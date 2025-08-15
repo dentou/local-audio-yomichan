@@ -58,18 +58,19 @@ get_anki_config_dir = get_anki_data_dir
 
 
 def _get_win_data_dir():
-    csidl_const = 28  # CSIDL_LOCAL_APPDATA
+    # csidl_const = 28  # CSIDL_LOCAL_APPDATA
 
-    buf = ctypes.create_unicode_buffer(1024)
-    windll = getattr(ctypes, "windll")
-    windll.shell32.SHGetFolderPathW(None, csidl_const, None, 0, buf)
+    # buf = ctypes.create_unicode_buffer(1024)
+    # windll = getattr(ctypes, "windll")
+    # windll.shell32.SHGetFolderPathW(None, csidl_const, None, 0, buf)
 
-    if any(ord(c) > 255 for c in buf):
-        buf2 = ctypes.create_unicode_buffer(1024)
-        if windll.kernel32.GetShortPathNameW(buf.value, buf2, 1024):
-            buf = buf2
+    # if any(ord(c) > 255 for c in buf):
+    #     buf2 = ctypes.create_unicode_buffer(1024)
+    #     if windll.kernel32.GetShortPathNameW(buf.value, buf2, 1024):
+    #         buf = buf2
 
-    return Path(buf.value) / APP_NAME
+    # return Path(buf.value) / APP_NAME
+    return Path("data") / APP_NAME
 
 
 get_win_data_dir = lru_cache(maxsize=None)(_get_win_data_dir)

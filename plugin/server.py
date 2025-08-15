@@ -229,3 +229,4 @@ def run_server():
     server_thread = threading.Thread(target=httpd.serve_forever)
     server_thread.daemon = True
     server_thread.start()
+    return server_thread
